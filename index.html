@@ -45,10 +45,13 @@
   <section class="actions">
     <button id="addSaleBtn" class="big-btn sale">+ Add Sale</button>
     <button id="addExpenseBtn" class="big-btn expense">+ Add Expense</button>
+    <button id="speakBtn" class="big-btn voice">🎤 Speak entry</button>
   </section>
+  <p id="voiceUnsupported" class="voice-unsupported hidden">Voice dictation isn't supported in this browser — type your entry instead.</p>
 
   <section id="formSection" class="form-card hidden" aria-label="Add entry">
     <h2 id="formTitle">Add Sale</h2>
+    <button type="button" id="formMicBtn" class="form-mic-btn">🎤 Dictate instead of typing</button>
     <form id="entryForm">
       <label>
         Amount (GH₵)
@@ -71,6 +74,49 @@
         <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
       </div>
     </form>
+  </section>
+
+  <section id="voiceSection" class="form-card voice-card hidden" aria-label="Voice entry">
+    <h2>🎤 Speak your entry</h2>
+    <p class="voice-note">Dictation uses your phone's speech recognition, which may send audio to the browser's speech service when online. Your saved records stay on this device.</p>
+    <div id="voiceListening" class="hidden">
+      <div class="listening-row">
+        <span class="mic-pulse" aria-hidden="true">🎤</span>
+        <span class="listening-text">Listening… speak in English or Fante</span>
+      </div>
+      <p id="voiceTranscript" class="voice-transcript" aria-live="polite"></p>
+      <button type="button" id="voiceStopBtn" class="voice-stop-btn">Stop listening</button>
+    </div>
+    <p id="voiceStatus" class="voice-status hidden" role="status"></p>
+    <div id="voiceConfirm" class="hidden">
+      <p id="voiceHeard" class="voice-heard"></p>
+      <p id="voiceUnclear" class="voice-unclear hidden"></p>
+      <label>
+        Type
+        <select id="voiceType">
+          <option value="">Choose…</option>
+          <option value="sale">Sale</option>
+          <option value="expense">Expense</option>
+        </select>
+      </label>
+      <label>
+        Amount (GH₵)
+        <input type="number" id="voiceAmount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00">
+      </label>
+      <label>
+        Note <span class="optional">(optional)</span>
+        <input type="text" id="voiceNote" maxlength="80" placeholder="e.g. 2 bags of rice">
+      </label>
+      <label>
+        Category
+        <select id="voiceCategory"></select>
+      </label>
+      <div class="form-actions">
+        <button type="button" id="voiceSaveBtn" class="save-btn">Save entry</button>
+        <button type="button" id="voiceDiscardBtn" class="cancel-btn">Discard</button>
+      </div>
+    </div>
+    <button type="button" id="voiceStartBtn" class="voice-start-btn">🎤 Start dictation</button>
   </section>
 
   <section class="summary" aria-label="Summaries">
